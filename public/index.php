@@ -1,3 +1,14 @@
 <?php
 
+use Kryakunov\Framework\Http\Kernel;
+use Kryakunov\Framework\Http\Request;
+
 require_once dirname(__DIR__).'/vendor/autoload.php';
+
+$request = Request::createFromGlobals();
+
+$kernel = new Kernel;
+
+$response = $kernel->handle($request);
+
+$response->send();
